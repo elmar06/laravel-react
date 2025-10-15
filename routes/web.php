@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -11,6 +12,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
+    //products route
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    //create a store route
+    Route::post('/products/store', [ProductController::class, "store"])->name('products.store');
+    //create a product route
+    Route::get('/products/create', [ProductController::class, "create"])->name('products.create');
 });
 
 require __DIR__.'/settings.php';
